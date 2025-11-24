@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fluid Grid — 3 Equal Boxes</title>
+  <style>
+    /* Page reset and base styles */
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; }
+
+    .page {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 2rem;
+      background: linear-gradient(180deg, #f7fafc 0%, #eef2f7 100%);
+    }
+
+    /* Grid container that stays fluid */
+    .grid {
+      width: 100%;
+      max-width: 1100px; /* limits how wide the layout grows on very large screens */
+      display: grid;
+      grid-template-columns: repeat(3, 1fr); /* three equal columns */
+      gap: 1rem; /* space between boxes */
+    }
+
+    /* Individual card/box styles */
+    .box {
+      padding: 1.5rem; /* internal spacing requested by user */
+      min-height: 140px; /* visual balance */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center; /* center the text horizontally */
+      border-radius: 10px;
+      color: white;
+      font-weight: 600;
+      box-shadow: 0 6px 18px rgba(20,25,30,0.06);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    /* Different background colors so boxes are distinguishable */
+    .box--one   { background: #0ea5a4; }
+    .box--two   { background: #3b82f6; }
+    .box--three { background: #ef4444; }
+
+    /* subtle hover/tap effect */
+    .box:hover,
+    .box:focus { transform: translateY(-6px); box-shadow: 0 18px 40px rgba(20,25,30,0.12); }
+
+    /* Responsiveness: stack on smaller screens */
+    @media (max-width: 880px) {
+      .grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 520px) {
+      .grid { grid-template-columns: 1fr; }
+      .box { min-height: 110px; padding: 1rem; }
+    }
+
+    /* small helper for headings inside boxes */
+    .box h2 { margin: 0 0 .25rem 0; font-size: 1.1rem; }
+    .box p  { margin: 0; font-size: 0.95rem; opacity: 0.95; }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="grid" aria-label="Three equal fluid boxes">
+
+      <article class="box box--one" tabindex="0">
+        <div>
+          <h2>Box One</h2>
+          <p>Resizes fluidly with the screen.</p>
+        </div>
+      </article>
+
+      <article class="box box--two" tabindex="0">
+        <div>
+          <h2>Box Two</h2>
+          <p>Centered text, padding, and background color.</p>
+        </div>
+      </article>
+
+      <article class="box box--three" tabindex="0">
+        <div>
+          <h2>Box Three</h2>
+          <p>Stacks into 2 or 1 column on smaller screens.</p>
+        </div>
+      </article>
+
+    </section>
+  </main>
+</body>
+</html>

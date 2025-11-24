@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <title>Flexbox Boxes — Task</title>
+        <style>
+            :root{
+                --card-bg: #ffffff;
+                --page-bg: #f4f6fb;
+                --muted: #556;
+            }
+            *{box-sizing:border-box}
+            body{
+                margin:0;
+                font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+                background:var(--page-bg);
+                color:#111;
+                padding:2rem;
+            }
+            .wrap{max-width:960px;margin:0 auto}
+            h1{font-size:1.25rem;margin:0 0 1rem}
+            .container{
+                display:flex;            /* use flexbox */
+                flex-wrap:wrap;         /* allow wrapping on small screens */
+                gap:1rem;               /* visual gap between items */
+                background:var(--card-bg);
+                padding:1rem;
+                border-radius:12px;
+                box-shadow:0 6px 20px rgba(20,30,80,0.08);
+                align-items:center;
+                justify-content:center;
+            }
+
+           
+            .box{
+                display:flex;
+                align-items:center;
+                justify-content:center;
+                min-width:110px;         /* prevents collapsing on very small screens */
+                flex:1 1 140px;          /* flex-grow:1, flex-shrink:1, flex-basis:140px */
+                height:96px;             /* px unit */
+                padding:1rem;            /* rem unit */
+                color:#fff;
+                font-weight:600;
+                font-size:1rem;          /* rem */
+                border-radius:8px;
+                cursor:pointer;
+                transition:transform .18s ease, box-shadow .18s ease, opacity .18s ease;
+                box-shadow:0 6px 12px rgba(16,24,64,0.06);
+                text-align:center;
+            }
+
+            /* show shrink in action by allowing boxes to shrink below basis when space is narrow */
+            .box:active{transform:scale(.98)}
+            .box:focus{outline:3px solid rgba(31,53,132,0.18);outline-offset:3px}
+
+            /* individual colors (contrast kept) */
+            #box1{background:linear-gradient(180deg,#ff9a3c,#ff7a00);color:#111}
+            #box2{background:linear-gradient(180deg,#28c76f,#18a64b)}
+            #box3{background:linear-gradient(180deg,#4d7cff,#1149f5)}
+            #box4{background:linear-gradient(180deg,#ffe47a,#ffd000);color:#111}
+
+            /* hover/focus visuals */
+            .box:hover{transform:translateY(-6px);box-shadow:0 16px 30px rgba(16,24,64,0.12)}
+
+            /* responsive tweaks: on small screens make boxes full width (using % unit) */
+            @media (max-width:480px){
+                .box{flex-basis:100%;min-width:0}
+            }
+
+            /* small caption */
+            p.lead{color:var(--muted);margin:0 0 1rem}
+        </style>
+    </head>
+    <body>
+        <div class="wrap">
+            <h1>Flexbox boxes — demo</h1>
+            <p class="lead">Boxes use flex: grow shrink basis to adapt. Resize the window to see wrapping and shrinking.</p>
+            <div class="container" role="list">
+                <div class="box" id="box1" role="listitem" tabindex="0">Box 1</div>
+                <div class="box" id="box2" role="listitem" tabindex="0">Box 2</div>
+                <div class="box" id="box3" role="listitem" tabindex="0">Box 3</div>
+                <div class="box" id="box4" role="listitem" tabindex="0">Box 4</div>
+            </div>
+        </div>
+    </body>
+</html>
+

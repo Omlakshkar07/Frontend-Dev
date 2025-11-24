@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Media Query Example</title>
+
+  <style>
+    /* Default Style — Desktop */
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: lightyellow; /* desktop color */
+      font-family: system-ui, Arial, sans-serif;
+      transition: background-color 0.4s ease; /* smooth color change */
+    }
+
+    h1 {
+      font-size: 2rem;
+      text-align: center;
+      color: #333;
+    }
+
+    /* Tablet view (width ≤ 768px) */
+    @media (max-width: 768px) {
+      body {
+        background-color: lightgreen;
+      }
+     
+    }
+
+    /* Mobile view (width ≤ 480px) */
+    @media (max-width: 480px) {
+      body {
+        background-color: lightblue;
+      }
+      
+    }
+  </style>
+</head>
+
+<body>
+  <h1>Responsive Media Query Example</h1>
+</body>
+</html>

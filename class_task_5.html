@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CSS Tooltip Demo — absolute + opacity transition</title>
+  <style>
+    :root{
+      --bg: #0f172a;
+      --card: #0b1220;
+      --muted: #98a0b3;
+      --accent: #60a5fa;
+      --tooltip-bg: rgba(17,24,39,0.95);
+      --tooltip-radius: 8px;
+      --gap: 10px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,Segoe UI,Roboto,'Helvetica Neue',Arial;
+      background:linear-gradient(180deg, #081226 0%, #061421 100%);
+      color:#e6eef8;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:32px;
+    }
+
+    /* Centered demo card using Flexbox */
+    .card{
+      width:min(880px, 92vw);
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:12px;
+      padding:28px;
+      box-shadow:0 8px 30px rgba(2,6,23,0.6);
+      display:flex;
+      gap:24px;
+      align-items:center; /* vertical center */
+      justify-content:space-between; /* spread horizontally */
+    }
+
+    .demo-area{
+      display:flex;
+      gap:20px;
+      align-items:center;
+      justify-content:center;
+      width:100%;
+    }
+
+    .column{
+      display:flex;
+      flex-direction:column;
+      gap:14px;
+      align-items:center;
+    }
+
+    .label{color:var(--muted);font-size:13px}
+
+    /* Tooltip wrapper is relative so tooltip (absolute) positions against it */
+    .tooltip-wrapper{
+      position:relative; /* important for absolute tooltip */
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+    }
+
+    .btn{
+      background:transparent;
+      border:1px solid rgba(255,255,255,0.06);
+      padding:10px 16px;
+      border-radius:10px;
+      color:inherit;
+      cursor:pointer;
+      font-weight:600;
+      backdrop-filter:blur(4px);
+    }
+
+    /* The tooltip itself — absolutely positioned and hidden via opacity */
+    .tooltip{
+      position:absolute; /* required by the task */
+      left:50%;
+      transform:translateX(-50%) translateY(6px);
+      bottom:100%; /* position above by default */
+      white-space:nowrap;
+      padding:8px 10px;
+      border-radius:var(--tooltip-radius);
+      font-size:13px;
+      line-height:1;
+      color:#e6eef8;
+      background:var(--tooltip-bg);
+      box-shadow:0 6px 18px rgba(2,6,23,0.6);
+      opacity:0; /* hidden */
+      pointer-events:none; /* avoid accidental hover of tooltip itself */
+      transition:opacity 0.3s ease-in-out, transform 0.3s ease-in-out; /* smooth fade + subtle movement */
+      z-index:20;
+    }
+
+    /* small caret using pseudo element */
+    .tooltip::after{
+      content:"";
+      position:absolute;
+      left:50%;
+      transform:translateX(-50%);
+      top:100%;
+      width:8px;height:8px;
+      background:var(--tooltip-bg);
+      transform-origin:center;
+      clip-path:polygon(50% 0, 0 100%, 100% 100%);
+    }
+
+    /* Show tooltip on hover or when child gets keyboard focus */
+    .tooltip-wrapper:hover .tooltip,
+    .tooltip-wrapper:focus-within .tooltip{
+      opacity:1;
+      transform:translateX(-50%) translateY(0); /* rise slightly while fading in */
+      pointer-events:auto;
+    }
+
+    /* Variants: bottom, left, right positions using absolute + offsets */
+    .tooltip.bottom{
+      top:100%;
+      bottom:auto;
+      transform:translateX(-50%) translateY(-6px);
+    }
+    .tooltip.bottom::after{top:auto;bottom:100%;transform-origin:center;}
+
+    .tooltip.left{
+      left:auto;
+      right:100%;
+      top:50%;
+      bottom:auto;
+      transform:translateY(-50%) translateX(6px);
+    }
+    .tooltip.left::after{left:100%;top:50%;transform:translateY(-50%);clip-path:polygon(0 50%, 100% 0, 100% 100%)}
+
+    .tooltip.right{
+      left:100%;
+      top:50%;
+      transform:translateY(-50%) translateX(-6px);
+    }
+    .tooltip.right::after{left:-8px;top:50%;transform:translateY(-50%);clip-path:polygon(100% 50%, 0 0, 0 100%)}
+
+    /* When visible adjust transform for those variants */
+    .tooltip-wrapper:hover .tooltip.bottom,
+    .tooltip-wrapper:focus-within .tooltip.bottom{
+      transform:translateX(-50%) translateY(0);
+    }
+    .tooltip-wrapper:hover .tooltip.left,
+    .tooltip-wrapper:focus-within .tooltip.left{
+      transform:translateY(-50%) translateX(0);
+    }
+    .tooltip-wrapper:hover .tooltip.right,
+    .tooltip-wrapper:focus-within .tooltip.right{
+      transform:translateY(-50%) translateX(0);
+    }
+
+    /* Make non-button elements keyboard focusable */
+    .focusable{
+      outline:none;
+    }
+    .focusable:focus-visible{
+      box-shadow:0 0 0 4px rgba(96,165,250,0.12);
+      border-color:var(--accent);
+    }
+
+    /* Small responsive tweak */
+    @media (max-width:560px){
+      .card{flex-direction:column;align-items:center}
+    }
+  </style>
+</head>
+<body>
+  <main class="card" role="main">
+    <section class="demo-area" aria-label="Tooltip examples">
+      <div class="column">
+        <span class="label">Top (default)</span>
+        <div class="tooltip-wrapper">
+          <button class="btn focusable" aria-describedby="tip-top">Hover / focus me</button>
+          <div id="tip-top" class="tooltip" role="tooltip">Tooltip above the element (CSS-only)</div>
+        </div>
+      </div>
+
+      <div class="column">
+        <span class="label">Bottom</span>
+        <div class="tooltip-wrapper">
+          <!-- using a simple link as an example of a non-button element made focusable -->
+          <a href="#" class="btn focusable" tabindex="0" aria-describedby="tip-bottom">A link</a>
+          <div id="tip-bottom" class="tooltip bottom" role="tooltip">Tooltip below using absolute + opacity</div>
+        </div>
+      </div>
+
+      <div class="column">
+        <span class="label">Left</span>
+        <div class="tooltip-wrapper">
+          <div class="btn focusable" tabindex="0" aria-describedby="tip-left">List item</div>
+          <div id="tip-left" class="tooltip left" role="tooltip">Left side tooltip</div>
+        </div>
+      </div>
+
+      <div class="column">
+        <span class="label">Right</span>
+        <div class="tooltip-wrapper">
+          <div class="btn focusable" tabindex="0" aria-describedby="tip-right">More</div>
+          <div id="tip-right" class="tooltip right" role="tooltip">Right side tooltip</div>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

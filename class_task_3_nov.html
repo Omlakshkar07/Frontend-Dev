@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS Pseudo-classes Demo</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f7f9fc;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      background: #fff;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    /* ========== LINKS ========== */
+    a.demo-link {
+      text-decoration: none;
+      color: #007bff;
+      padding: 8px 15px;
+      border-radius: 5px;
+      transition: 0.3s;
+    }
+
+    a.demo-link:hover {
+      background-color: #007bff;
+      color: white;
+    }
+
+    a.demo-link:active {
+      background-color: #0056b3;
+    }
+
+    a.demo-link:focus {
+      outline: 2px solid #ffa500;
+    }
+
+    /* ========== BUTTONS ========== */
+    button.demo-btn {
+      padding: 8px 15px;
+      border: none;
+      border-radius: 5px;
+      background-color: #28a745;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button.demo-btn:hover {
+      background-color: #218838;
+    }
+
+    button.demo-btn:active {
+      background-color: #1e7e34;
+    }
+
+    button.demo-btn:focus {
+      outline: 3px solid #050118ff;
+    }
+
+    /* ========== LIST ========== */
+    ul.demo-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    ul.demo-list li {
+      padding: 10px;
+      background-color: #eee;
+      margin-bottom: 5px;
+      border-radius: 5px;
+      transition: 0.3s;
+    }
+
+    ul.demo-list li:hover {
+      background-color: #ddd;
+    }
+
+    ul.demo-list li:nth-child(odd) {
+      background-color: #cce5ff;
+    }
+
+    ul.demo-list li:nth-child(even) {
+      background-color: #d4edda;
+    }
+
+    ul.demo-list li:active {
+      background-color: #ffcccb;
+    }
+
+    .explanation {
+      max-width: 300px;
+      font-size: 14px;
+      color: #282926ff;
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- Links Example -->
+    <div class="row">
+      <div>
+        <a href="#" class="demo-link">Hover / Focus / Active</a>
+      </div>
+      <div class="explanation">
+        <b>Link States:</b><br>
+        <code>:hover</code> → highlight on mouseover<br>
+        <code>:focus</code> → outline when tabbed<br>
+        <code>:active</code> → darker when clicked
+      </div>
+    </div>
+
+    <!-- Buttons Example -->
+    <div class="row">
+      <div>
+        <button class="demo-btn">Hover / Focus / Active</button>
+      </div>
+      <div class="explanation">
+        <b>Button States:</b><br>
+        <code>:hover</code> → color darkens<br>
+        <code>:focus</code> → yellow outline<br>
+        <code>:active</code> → deep green click effect
+      </div>
+    </div>
+
+    <!-- List Example -->
+    <div class="row">
+      <div>
+        <ul class="demo-list">
+          <li>Item 1</li>
+          <li>Item 2</li>
+          <li>Item 3</li>
+          <li>Item 4</li>
+          <li>Item 5</li>
+        </ul>
+      </div>
+      <div class="explanation">
+        <b>List Styling:</b><br>
+        <code>:nth-child(odd)</code> → blue background<br>
+        <code>:nth-child(even)</code> → green background<br>
+        <code>:hover</code> → gray highlight<br>
+        <code>:active</code> → turns red when clicked
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>

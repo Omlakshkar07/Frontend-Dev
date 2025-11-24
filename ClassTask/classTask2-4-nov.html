@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flexible Image Example</title>
+
+  <style>
+    /* Reset and base styles */
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: linear-gradient(180deg, #f8fafc 0%, #e2e8f0 100%);
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial;
+    }
+
+    /* Container for image */
+    .image-container {
+      width: 90%;
+      max-width: 600px;  /* limits max size on large screens */
+      border-radius: 15px;
+      overflow: hidden;  /* ensures rounded corners clip the image */
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+      background: #fff;
+      padding: 0.5rem;
+    }
+
+    /* Responsive image styling */
+    .image-container img {
+      width: 100%;
+      max-width: 100%;   /* ensures it doesn’t overflow */
+      height: auto;      /* keeps aspect ratio intact */
+      display: block;
+      border-radius: 12px; /* smooth rounded corners */
+    }
+
+    /* Optional caption */
+    .caption {
+      text-align: center;
+      font-size: 1rem;
+      color: #333;
+      margin-top: 0.5rem;
+      font-weight: 500;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="image-container">
+    <img src="image1.jpeg"
+         alt="Beautiful nature scenery">
+    <div class="caption">Flexible Image — Scales with Screen Size</div>
+  </div>
+</body>
+</html>

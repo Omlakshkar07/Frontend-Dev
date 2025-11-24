@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CSS Selectors Practice</title>
+  <style>
+    /* Element selector: styles all <p> tags */
+    p {
+      color: #333;
+      font-size: 1rem;
+    }
+
+    /* Class selector: styles elements with class="highlight" */
+    .highlight {
+      background-color: yellow;
+      font-weight: bold;
+    }
+
+    /* ID selector: styles the element with id="special" */
+    #special {
+      color: darkred;
+      font-size: 1.2rem;
+    }
+
+    /* Attribute selector: styles <a> tags with target="_blank" */
+    a[target="_blank"] {
+      color: teal;
+      text-decoration: underline;
+    }
+
+    /* Descendant combinator: styles <li> inside <ul> inside .menu */
+    .menu ul li {
+      list-style-type: square;
+      margin-left: 20px;
+    }
+
+    /* Child combinator: styles direct <p> children of .container */
+    .container > p {
+      border-left: 4px solid #888;
+      padding-left: 10px;
+    }
+
+    /* Adjacent sibling combinator: styles <p> immediately after <h2> */
+    h2 + p {
+      font-style: italic;
+    }
+
+    /* General sibling combinator: styles all <p> after <h3> */
+    h3 ~ p {
+      background-color: #eef;
+    }
+
+    footer {
+      margin-top: 40px;
+      padding: 10px;
+      background: #ddd;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>CSS Selectors Practice Page</h1>
+  </header>
+
+  <section class="container">
+    <p>This paragraph is a direct child of .container</p>
+    <div>
+      <p>This paragraph is nested deeper inside .container</p>
+    </div>
+  </section>
+
+  <h2>Heading 2</h2>
+  <p>This paragraph follows h2 and is italicized.</p>
+
+  <h3>Heading 3</h3>
+  <p>This paragraph follows h3 and gets a light background.</p>
+  <p>Another sibling paragraph after h3.</p>
+
+  <p class="highlight">This paragraph uses a class selector.</p>
+  <p id="special">This paragraph uses an ID selector.</p>
+
+  <a href="https://example.com" target="_blank">External Link</a>
+  <a href="https://example.com">Regular Link</a>
+
+  <nav class="menu">
+    <ul>
+      <li>Menu Item 1</li>
+      <li>Menu Item 2</li>
+    </ul>
+  </nav>
+
+  <footer>
+    <p>Footer content goes here.</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Responsive Product Card Layout</title>
+
+  <style>
+    /* Reset & base styles */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      background: #f8fafc;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    h1 {
+      font-size: clamp(1.8rem, 3vw, 2.5rem);
+      margin-bottom: 2rem;
+      color: #1e293b;
+      text-align: center;
+    }
+
+    /* Product grid container */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+      width: 100%;
+      max-width: 1200px;
+    }
+
+    /* Product card styling */
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    }
+
+    .card img {
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+      margin-bottom: 1rem;
+      object-fit: cover;
+    }
+
+    .card h2 {
+      font-size: 1.25rem;
+      color: #0f172a;
+      margin-bottom: 0.5rem;
+    }
+
+    .card p {
+      font-size: 1rem;
+      color: #475569;
+      flex-grow: 1;
+      margin-bottom: 1rem;
+    }
+
+    .card button {
+      background: #2563eb;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 0.6rem 1rem;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .card button:hover {
+      background: #1e40af;
+    }
+
+    /* Responsive layout */
+    @media (max-width: 1024px) {
+      .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .product-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <h1>Our Featured Products</h1>
+
+  <section class="product-grid">
+    <!-- Card 1 -->
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1612831662375-295c1003d3dc" alt="Wireless Headphones">
+      <h2>Wireless Headphones</h2>
+      <p>Experience immersive sound and long-lasting battery life for your music and calls.</p>
+      <button>Add to Cart</button>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1606813902779-6e5c52b6d4a9" alt="Smart Watch">
+      <h2>Smart Watch</h2>
+      <p>Track fitness, heart rate, and notifications — all from your wrist in real time.</p>
+      <button>Add to Cart</button>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1512499617640-c2f999098c1e" alt="Digital Camera">
+      <h2>Digital Camera</h2>
+      <p>Capture stunning high-definition photos and videos with advanced image stabilization.</p>
+      <button>Add to Cart</button>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1503602642458-232111445657" alt="Laptop">
+      <h2>Lightweight Laptop</h2>
+      <p>Powerful performance in a sleek design — perfect for work, study, or entertainment.</p>
+      <button>Add to Cart</button>
+    </div>
+  </section>
+</body>
+</html>

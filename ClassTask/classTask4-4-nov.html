@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Responsive Typography Example</title>
+
+  <style>
+    /* Base setup */
+    body {
+      margin: 0;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      background: #f0f4f8;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+      text-align: center;
+    }
+
+    /* Responsive heading using clamp() */
+    h1 {
+      font-size: clamp(1.8rem, 4vw, 3rem); /* min, preferred, max */
+      color: #1e293b;
+      margin-bottom: 1rem;
+    }
+
+    /* Responsive paragraph using relative units */
+    p {
+      font-size: clamp(1rem, 2vw, 1.5rem);
+      color: #334155;
+      max-width: 700px;
+      line-height: 1.6;
+    }
+
+    /* Optional subtle effect */
+    @media (max-width: 480px) {
+      body {
+        background: #e0f2fe;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <h1>Responsive Typography Demo</h1>
+  <p>
+    This heading and paragraph automatically adjust their font sizes
+    based on screen width using the <code>clamp()</code> function.
+    It ensures readability on all devices — from large monitors to smartphones.
+  </p>
+</body>
+</html>

@@ -1,0 +1,84 @@
+ {% comment %} Task1
+Show examples of :hover, :focus, :active, :nth-child().
+Apply on links, buttons, and list items.
+Use color/background to visualize state changes.
+Align all using Flexbox with explanations beside each.  {% endcomment %}
+
+<!DOCTYPE html>
+<html lang="en">    
+<head>
+    <meta charset="UTF-8">
+    <title>CSS Pseudo Classes</title>
+    <style type="text/css">
+body {
+    font-family: Arial, sans-serif;
+    margin: 20px;
+    line-height: 1.6;
+}
+h1 {
+    color: #100b7aff;
+}
+ul {}
+li {
+    margin: 8px 0;
+    padding: 6px;
+    border: 1px solid #4ddb3bff;
+    border-radius: 4px;
+}
+li:hover {
+    background-color: #e0f7fa;
+}
+li:focus {}
+li:focus {
+    outline: 2px solid #00796b;
+    background-color: #b2dfdb;
+}
+li:nth-child(odd) {
+    background-color: #f9f9f9;
+}
+
+a {}
+a:hover {}
+a:hover {
+    color: #d32f2f;
+}
+a:focus {}
+a:focus {
+    outline: 2px solid #1976d2;
+}
+a:active {}
+a:active {
+    color: #c2185b;
+}
+button {}
+button {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 4px;
+    background-color: #1976d2;
+    color: white;
+    cursor: pointer;
+}
+button:hover {
+    background-color: #1565c0;
+}
+button:focus {
+    outline: 2px solid #64b5f6;
+}
+button:active {
+    background-color: #0d47a1;
+}
+    </style>
+</head>
+<body>
+<h1>Pseudo Classes Example</h1>
+<ul>
+<li><a href="#">Link 1</a></li>
+<li><a href="#">Link 2</a></li>
+<li><a href="#">Link 3</a></li>
+<li><a href="#">Link 4</a></li>
+<li><a href="#">Link 5</a></li>
+</ul>
+<button type="button">Click Me</button>
+</body>
+</html>

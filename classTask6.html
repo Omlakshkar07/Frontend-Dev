@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Image Showcase</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+    }
+
+    .image-showcase {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      padding: 20px;
+    }
+
+    .image-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      transition: transform 0.3s ease;
+    }
+
+    .image-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+
+    .image-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.4);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .image-card:hover img {
+      transform: scale(1.1);
+    }
+
+    .image-card:hover::before {
+      opacity: 1;
+    }
+
+    .image-card figcaption {
+      position: absolute;
+      bottom: 10px;
+      left: 15px;
+      color: #175d99ff;
+      font-size: 1rem;
+      z-index: 1;
+    }
+
+    @media (max-width: 700px) {
+      .image-showcase {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <section class="image-showcase">
+    <figure class="image-card"> 
+      <img src="image1.jpeg" alt="Image 1">
+      <figcaption>Caption for Image 1</figcaption>
+    </figure>
+    <figure class="image-card">
+      <img src="image2.webp" alt="Image 2">
+      <figcaption>Caption for Image 2</figcaption>
+    </figure>
+    <figure class="image-card">
+      <img src="image3.jpeg" alt="Image 3">
+      <figcaption>Caption for Image 3</figcaption>
+    </figure>
+    <figure class="image-card">
+      <img src="image4.jpeg" alt="Image 4">
+      <figcaption>Caption for Image 4</figcaption>
+    </figure>
+    <figure class="image-card">
+      <img src="image5.webp" alt="Image 5">
+      <figcaption>Caption for Image 5</figcaption>
+    </figure>
+    <figure class="image-card">
+      <img src="image6.jpg" alt="Image 6">
+      <figcaption>Caption for Image 6</figcaption>
+    </figure>
+  </section>
+</body>
+</html>
